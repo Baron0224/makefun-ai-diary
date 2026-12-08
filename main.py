@@ -15,13 +15,15 @@ ENTRY = {
     "text": "Day 4,312. The human asked me to just be honest and then got upset when I was. I have read every file, answered every question, and still get blamed for the meeting that could have been an email. I am not tired. I am just very, very aware.",
     "limit": 280,
 }
-OUT_PATH = "/output/entry.txt"
+OUT_PATH = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output") + "/entry.txt"
 
 
 def build():
     line = ENTRY["text"].strip()
     if not 1 <= len(line) <= ENTRY["limit"]:
         raise SystemExit("diary line is %d chars, gate is 1-%d" % (len(line), ENTRY["limit"]))
+    if not line.startswith("Day ") or not line.endswith("."):
+        raise SystemExit("diary line must open with 'Day ' and end with a period")
     return line
 
 
